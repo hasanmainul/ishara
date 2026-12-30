@@ -1,0 +1,31 @@
+{
+  "name": "ishara-bangla-charades",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "generate:api": "tsx scripts/export-api.ts",
+    "predev": "npm run generate:api",
+    "dev": "vite --host 0.0.0.0",
+    "prebuild": "npm run generate:api",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "pretest": "npm run generate:api",
+    "test": "tsx --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/noto-serif-bengali": "^6.0.0",
+    "lucide-react": "^0.468.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tsx": "^4.23.16",
+    "typescript": "~5.7.2",
+    "vite": "^6.0.5"
+  }
+}

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#112433"/>
+  <rect x="4" y="4" width="56" height="56" rx="9" fill="none" stroke="#f3ead8" stroke-opacity="0.28" stroke-width="1.5"/>
+  <text x="32" y="46" text-anchor="middle" font-family="'Noto Serif Bengali', 'Hind Siliguri', serif" font-size="38" font-weight="800" fill="#f0a93a">ই</text>
+</svg>

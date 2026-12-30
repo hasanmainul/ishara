@@ -1,0 +1,120 @@
+{
+  "apiVersion": "v1",
+  "contentVersion": "sha256:a3a3cff38ba8af7d7f89a4ca647510a2221c29efe5ee5ac68460cbd32bdfe1c3",
+  "deckCount": 8,
+  "totalCards": 121,
+  "decks": [
+    {
+      "id": "seerah",
+      "name": "নবীজীবন ও সাহাবা",
+      "tagline": "সিরাতের চেনা ঘটনা আর সাহাবিদের নাম।",
+      "icon": "moon",
+      "accent": "#2F7A5A",
+      "soft": "#D9EBE1",
+      "cardCount": 15,
+      "sampleWords": [
+        "হিজরত",
+        "সাওর গুহা",
+        "বদরের যুদ্ধ"
+      ]
+    },
+    {
+      "id": "worship",
+      "name": "ইবাদত ও আমল",
+      "tagline": "নামাজ, রোজা আর দৈনন্দিন সুন্নতের চেনা নাম।",
+      "icon": "sparkles",
+      "accent": "#8C5A2B",
+      "soft": "#F1E3D0",
+      "cardCount": 15,
+      "sampleWords": [
+        "ওজু",
+        "পাঁচ ওয়াক্ত নামাজ",
+        "আজান"
+      ]
+    },
+    {
+      "id": "mosques",
+      "name": "মসজিদ ও নিদর্শন",
+      "tagline": "পবিত্র মসজিদ, মিনার আর ইসলামি স্থাপনার নাম।",
+      "icon": "landmark",
+      "accent": "#3B5F8A",
+      "soft": "#DCE5F0",
+      "cardCount": 15,
+      "sampleWords": [
+        "বায়তুল মোকাররম",
+        "মসজিদুল হারাম",
+        "মসজিদে নববী"
+      ]
+    },
+    {
+      "id": "sports",
+      "name": "খেলা ও মাঠ",
+      "tagline": "মাঠের খেলা, দৌড় আর জয়ের মুহূর্ত।",
+      "icon": "trophy",
+      "accent": "#2B6B98",
+      "soft": "#D9E8F3",
+      "cardCount": 15,
+      "sampleWords": [
+        "ফুটবল",
+        "ক্রিকেট",
+        "কাবাডি"
+      ]
+    },
+    {
+      "id": "places",
+      "name": "দেশ ও শহর",
+      "tagline": "চেনা জায়গা, ল্যান্ডমার্ক আর ভূগোল।",
+      "icon": "map",
+      "accent": "#4C7436",
+      "soft": "#E0EAD5",
+      "cardCount": 15,
+      "sampleWords": [
+        "সোনারগাঁও",
+        "ময়নামতি",
+        "ষাট গম্বুজ মসজিদ"
+      ]
+    },
+    {
+      "id": "food",
+      "name": "খাবার ও রান্না",
+      "tagline": "চেনা স্বাদ, গন্ধ আর রসনাতৃপ্তি।",
+      "icon": "pot",
+      "accent": "#AF4834",
+      "soft": "#F5DDD5",
+      "cardCount": 15,
+      "sampleWords": [
+        "ইলিশ ভাজা",
+        "সর্ষে ইলিশ",
+        "ধোসা"
+      ]
+    },
+    {
+      "id": "everyday",
+      "name": "দৈনন্দিন জীবন",
+      "tagline": "ঘরের কাজ, বাজারের ভিড় আর রোজকার মুহূর্ত।",
+      "icon": "coffee",
+      "accent": "#67558F",
+      "soft": "#E6E0F0",
+      "cardCount": 15,
+      "sampleWords": [
+        "দাঁত মাজা",
+        "সকালের নাস্তা",
+        "বাজারে দরদাম"
+      ]
+    },
+    {
+      "id": "proverbs",
+      "name": "প্রবাদ ও কথা",
+      "tagline": "চিরচেনা প্রবাদ, যাকে ইশারায় ফুটিয়ে তুলতে হবে।",
+      "icon": "quote",
+      "accent": "#86571D",
+      "soft": "#F0E2CD",
+      "cardCount": 16,
+      "sampleWords": [
+        "অতি লোভে তাতি নষ্ট",
+        "আঙুল ফুলে কলাগাছ",
+        "ইঁদুর কপালে"
+      ]
+    }
+  ]
+}

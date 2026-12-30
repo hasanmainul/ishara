@@ -1,0 +1,38 @@
+{
+  "apiVersion": "v1",
+  "name": "ইশারা",
+  "contentVersion": "sha256:a3a3cff38ba8af7d7f89a4ca647510a2221c29efe5ee5ac68460cbd32bdfe1c3",
+  "docs": "/api/v1/openapi.json",
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/v1/index.json",
+      "description": "This index: API version, content version and endpoint list."
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/health.json",
+      "description": "Small health check with API version and content version."
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/content.json",
+      "description": "Every deck with all cards, plus default game settings. Best for offline caching."
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/decks.json",
+      "description": "Deck summaries with sample words, without full card lists."
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/decks/{deckId}.json",
+      "description": "One full deck. Replace {deckId} with an id from decks.json."
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/openapi.json",
+      "description": "OpenAPI 3.0.3 contract for this API."
+    }
+  ]
+}

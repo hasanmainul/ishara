@@ -1,0 +1,525 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "ইশারা Content API",
+    "version": "v1",
+    "description": "Read-only, versioned content API for the ইশারা Bangla charades game. It serves decks, cards and game defaults as static JSON. Gameplay runs on the client, so players can keep playing offline after caching /content.json."
+  },
+  "servers": [
+    {
+      "url": "https://YOUR_DOMAIN/api/v1",
+      "description": "Replace YOUR_DOMAIN with the host that serves the built web app. Keep the /api/v1 path."
+    }
+  ],
+  "tags": [
+    {
+      "name": "Content",
+      "description": "Decks, cards and default game settings."
+    },
+    {
+      "name": "System",
+      "description": "Health, version and API contract."
+    }
+  ],
+  "paths": {
+    "/index.json": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "operationId": "getApiIndex",
+        "summary": "API index",
+        "description": "Lists the available endpoints and the current content version.",
+        "responses": {
+          "200": {
+            "description": "API index.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiIndex"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health.json": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "operationId": "getHealth",
+        "summary": "Health check",
+        "description": "Small response for uptime checks and connectivity tests.",
+        "responses": {
+          "200": {
+            "description": "Service is reachable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/content.json": {
+      "get": {
+        "tags": [
+          "Content"
+        ],
+        "operationId": "getContent",
+        "summary": "All decks, cards and defaults",
+        "description": "Use this single request for an offline-first client. Cache the response and refresh when the content version changes.",
+        "responses": {
+          "200": {
+            "description": "Complete game content.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/decks.json": {
+      "get": {
+        "tags": [
+          "Content"
+        ],
+        "operationId": "listDecks",
+        "summary": "Deck summaries",
+        "description": "Light deck list for a category picker. It does not include all cards.",
+        "responses": {
+          "200": {
+            "description": "Deck summaries.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DecksResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/decks/{deckId}.json": {
+      "get": {
+        "tags": [
+          "Content"
+        ],
+        "operationId": "getDeck",
+        "summary": "One full deck",
+        "description": "Returns one deck with every card. Use an id from /decks.json.",
+        "parameters": [
+          {
+            "name": "deckId",
+            "in": "path",
+            "required": true,
+            "description": "Stable deck id, for example \"proverbs\".",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "seerah",
+                "worship",
+                "mosques",
+                "sports",
+                "places",
+                "food",
+                "everyday",
+                "proverbs"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One full deck.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeckResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No deck exists for this id. Vite dev and preview return a plain 404. Some production hosts may answer with an HTML error page or an HTML 200 fallback; exclude /api/* from SPA rewrites, or check the Content-Type and treat non-JSON as not found."
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ApiVersion": {
+        "type": "string",
+        "enum": [
+          "v1"
+        ],
+        "default": "v1",
+        "description": "API contract version. The path segment and this field match."
+      },
+      "ContentVersion": {
+        "type": "string",
+        "description": "Opaque content fingerprint such as \"sha256:...\". Fetch new content when this value changes.",
+        "example": "sha256:a3a3cff38ba8af7d7f89a4ca647510a2221c29efe5ee5ac68460cbd32bdfe1c3"
+      },
+      "ApiEndpoint": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "method",
+          "path",
+          "description"
+        ],
+        "properties": {
+          "method": {
+            "type": "string",
+            "enum": [
+              "GET"
+            ]
+          },
+          "path": {
+            "type": "string",
+            "example": "/api/v1/content.json"
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      },
+      "ApiIndex": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "apiVersion",
+          "name",
+          "contentVersion",
+          "docs",
+          "endpoints"
+        ],
+        "properties": {
+          "apiVersion": {
+            "$ref": "#/components/schemas/ApiVersion"
+          },
+          "name": {
+            "type": "string",
+            "example": "ইশারা"
+          },
+          "contentVersion": {
+            "$ref": "#/components/schemas/ContentVersion"
+          },
+          "docs": {
+            "type": "string",
+            "example": "/api/v1/openapi.json"
+          },
+          "endpoints": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ApiEndpoint"
+            }
+          }
+        }
+      },
+      "HealthResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "status",
+          "apiVersion",
+          "contentVersion"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok"
+            ]
+          },
+          "apiVersion": {
+            "$ref": "#/components/schemas/ApiVersion"
+          },
+          "contentVersion": {
+            "$ref": "#/components/schemas/ContentVersion"
+          }
+        }
+      },
+      "Card": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "word",
+          "hint"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Stable card id in the form <deckId>-<two digits>.",
+            "example": "proverbs-01"
+          },
+          "word": {
+            "type": "string",
+            "description": "Bangla word, name or proverb to act out."
+          },
+          "hint": {
+            "type": "string",
+            "description": "Short Bangla clue shown to the actor."
+          }
+        }
+      },
+      "DeckSummary": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "tagline",
+          "icon",
+          "accent",
+          "soft",
+          "cardCount",
+          "sampleWords"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "seerah"
+          },
+          "name": {
+            "type": "string",
+            "example": "প্রবাদ ও কথা"
+          },
+          "tagline": {
+            "type": "string",
+            "example": "চিরচেনা প্রবাদ, যাকে ইশারায় ফুটিয়ে তুলতে হবে।"
+          },
+          "icon": {
+            "type": "string",
+            "enum": [
+              "moon",
+              "sparkles",
+              "landmark",
+              "trophy",
+              "map",
+              "pot",
+              "coffee",
+              "quote"
+            ]
+          },
+          "accent": {
+            "type": "string",
+            "example": "#86571D"
+          },
+          "soft": {
+            "type": "string",
+            "example": "#F0E2CD"
+          },
+          "cardCount": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sampleWords": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "First three words of the deck, for previews."
+          }
+        }
+      },
+      "Deck": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "tagline",
+          "icon",
+          "accent",
+          "soft",
+          "cardCount",
+          "cards"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "seerah"
+          },
+          "name": {
+            "type": "string",
+            "example": "প্রবাদ ও কথা"
+          },
+          "tagline": {
+            "type": "string",
+            "example": "চিরচেনা প্রবাদ, যাকে ইশারায় ফুটিয়ে তুলতে হবে।"
+          },
+          "icon": {
+            "type": "string",
+            "enum": [
+              "moon",
+              "sparkles",
+              "landmark",
+              "trophy",
+              "map",
+              "pot",
+              "coffee",
+              "quote"
+            ]
+          },
+          "accent": {
+            "type": "string",
+            "example": "#86571D"
+          },
+          "soft": {
+            "type": "string",
+            "example": "#F0E2CD"
+          },
+          "cardCount": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "cards": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Card"
+            },
+            "minItems": 1
+          }
+        }
+      },
+      "DecksResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "apiVersion",
+          "contentVersion",
+          "deckCount",
+          "totalCards",
+          "decks"
+        ],
+        "properties": {
+          "apiVersion": {
+            "$ref": "#/components/schemas/ApiVersion"
+          },
+          "contentVersion": {
+            "$ref": "#/components/schemas/ContentVersion"
+          },
+          "deckCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "totalCards": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "decks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeckSummary"
+            }
+          }
+        }
+      },
+      "DeckResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "apiVersion",
+          "contentVersion",
+          "deck"
+        ],
+        "properties": {
+          "apiVersion": {
+            "$ref": "#/components/schemas/ApiVersion"
+          },
+          "contentVersion": {
+            "$ref": "#/components/schemas/ContentVersion"
+          },
+          "deck": {
+            "$ref": "#/components/schemas/Deck"
+          }
+        }
+      },
+      "ContentDefaults": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "durationSeconds",
+          "passLimit",
+          "durations",
+          "minTeams",
+          "maxTeams",
+          "teamColors"
+        ],
+        "properties": {
+          "durationSeconds": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "passLimit": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "durations": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "minTeams": {
+            "type": "integer",
+            "minimum": 2
+          },
+          "maxTeams": {
+            "type": "integer",
+            "minimum": 2
+          },
+          "teamColors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Team accent colors in team order (first team first)."
+          }
+        }
+      },
+      "ContentResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "apiVersion",
+          "contentVersion",
+          "defaults",
+          "decks"
+        ],
+        "properties": {
+          "apiVersion": {
+            "$ref": "#/components/schemas/ApiVersion"
+          },
+          "contentVersion": {
+            "$ref": "#/components/schemas/ContentVersion"
+          },
+          "defaults": {
+            "$ref": "#/components/schemas/ContentDefaults"
+          },
+          "decks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Deck"
+            }
+          }
+        }
+      }
+    }
+  }
+}
