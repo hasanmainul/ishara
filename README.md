@@ -15,7 +15,7 @@ npm ci
 npm run dev
 ```
 
-Open the printed local URL (by default `http://localhost:5173`). The `dev` script first generates the static deck API into `public/api/v1/` and `api/openapi.json`.
+Open `http://localhost:3000`. The port is set in `vite.config.ts`. The `dev` script first generates the static deck API into `public/api/v1/` and `api/openapi.json`.
 
 ## Run the tests
 
