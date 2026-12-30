@@ -1,3 +1,5 @@
+![ইশারা — মুখে নয়, ইশারায়!](docs/screenshots/banner.png)
+
 # ইশারা (Ishara)
 
 **বাংলা চ্যারেড পার্টি** — a Bangla-first charades party game for phones.
@@ -34,6 +36,14 @@ npm run build
 ```
 
 The build runs the TypeScript type check, then Vite builds the site into `dist/`. To serve the built site locally, run `npm run preview`.
+
+## Screenshots
+
+![Home screen](docs/screenshots/home.png)
+
+| Setup | Ready | Play | Round end | Final result |
+| --- | --- | --- | --- | --- |
+| <img src="docs/screenshots/setup.png" width="180" alt="Setup screen"> | <img src="docs/screenshots/ready.png" width="180" alt="Ready screen"> | <img src="docs/screenshots/play.png" width="180" alt="Play screen"> | <img src="docs/screenshots/round-end.png" width="180" alt="Round end screen"> | <img src="docs/screenshots/final.png" width="180" alt="Final result screen"> |
 
 ## Project layout
 
