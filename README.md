@@ -4,6 +4,8 @@
 
 **বাংলা চ্যারেড পার্টি** — a Bangla-first charades party game for phones.
 
+Play the deployed site: [hasanmainul.github.io/ishara](https://hasanmainul.github.io/ishara/). The GitHub Pages workflow deploys the site from `main` on each push.
+
 Teams take turns. One player describes a card without saying the word, and the team guesses. Each round has a timer (60, 90 or 120 seconds). The app counts guessed and passed cards, ranks the teams, and shows the result at the end.
 
 The game has 8 Bangla decks with 121 cards: Seerah, Worship, Mosques, Sports, Places, Food, Everyday and Proverbs. You can also play a random deck. The content is made for a Sunni Muslim audience: no music, no movies, and no non-Islamic personalities. All game logic runs on the device. The app needs no account and no network.
